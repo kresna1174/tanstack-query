@@ -44,7 +44,7 @@ function RouteComponent() {
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
 							/>
-							<button type="submit" disabled={isPending}>
+							<button type="submit" disabled={isPending} className="btn btn-primary w-full">
 								{isPending ? "Logging in..." : "Login"}
 							</button>
 						</form>

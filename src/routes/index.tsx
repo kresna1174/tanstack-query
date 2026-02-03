@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({ component: App });
 function App() {
 	const {data, isPending} = useProfile()
 	return (
-		<div>
+		<div className="h-full">
 			<header className="flex justify-between p-4 bg-zinc-100 border-b">
 				<div className="text-2xl font-semibold tracking-tighter">Todos</div>
 				<Profile />
@@ -21,7 +21,6 @@ function App() {
 					<MockTodos />
 					<MockTodoFeatured />
 				</div>
-
 			</div>
 		</div>
 	);

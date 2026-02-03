@@ -4,10 +4,13 @@ import {
 	createRootRouteWithContext,
 	HeadContent,
 	Scripts,
+	Outlet,
+	useLocation,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Toaster } from "react-hot-toast";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import { Sidebar } from "../components/sidebar";
 import appCss from "../styles.css?url";
 
 interface MyRouterContext {
@@ -36,8 +39,27 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		],
 	}),
 
+	component: RootComponent,
 	shellComponent: RootDocument,
 });
+
+function RootComponent() {
+	const location = useLocation();
+	const isAuthPage = location.pathname === '/login' || location.pathname === '/register';
+
+	if (isAuthPage) {
+		return <Outlet />;
+	}
+
+	return (
+		<div className="flex h-screen">
+			<Sidebar />
+			<main className="flex-1 overflow-auto">
+				<Outlet />
+			</main>
+		</div>
+	);
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (

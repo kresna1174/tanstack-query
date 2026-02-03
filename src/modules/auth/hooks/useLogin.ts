@@ -2,6 +2,8 @@ import { api } from "@/utils/api"
 import { useMutation } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router";
 import toast from "react-hot-toast"
+import { tokenService } from "libs/auth";
+import { userService } from "@/utils/auth";
 
 export const useLogin = () => {
     const navigate = useNavigate();
@@ -19,12 +21,23 @@ export const useLogin = () => {
                     password,
                 },
             })
-            const data: {data: {accessToken: string}} = await response.json()
+            const data: {
+				success: boolean;
+				data: {
+					accessToken: string;
+					user: {
+						id: string;
+						email: string;
+						name: string | null;
+					};
+				};
+			} = await response.json()
             return data
         },
         onSuccess: (data) => {
 			toast.success("Login berhasil");
-			localStorage.setItem("token", data.data.accessToken);
+			tokenService.set(data.data.accessToken);
+			userService.set(data.data.user);
 			setTimeout(() => {
 				navigate({ to: "/" });
 			}, 1000);

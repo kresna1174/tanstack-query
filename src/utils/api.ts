@@ -2,7 +2,7 @@ import ky from "ky";
 import { tokenService } from "libs/auth";
 
 export const api = ky.create({
-	prefixUrl: import.meta.env.VITE_API_URL || "http://localhost:8000",
+	prefixUrl: import.meta.env.VITE_API_URL || "http://localhost:8081",
 	headers: {
 		"Content-Type": "application/json",
 		Accept: "application/json",
